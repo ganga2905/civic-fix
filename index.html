@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Complaint Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+          .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234361ee" opacity="0.1"/><path d="M0 0L100 100" stroke="%234361ee" stroke-width="1" opacity="0.2"/></svg>');
+            padding: 6rem 0;
+            color: white;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%233a0ca3" fill-opacity="0.1" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #fff, #4cc9f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.6;
+             font-family: 'Montserrat', sans-serif;
+             color:var(--light-gray) ;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card {
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+         /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content:space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: black;
+        }
+          .auth-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .complaint-card {
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .complaint-category {
+            background: var(--light-gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-in-progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .support-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .support-btn:hover {
+            color: var(--accent);
+        }
+
+        .support-count {
+            font-weight: 600;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: #e51278;
+            border-color: #e51278;
+        }
+
+        .section-title {
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-section {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .comment {
+            border-left: 3px solid var(--primary);
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab-content {
+            padding: 1.5rem 0;
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+        
+        .stats-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .ward-selector {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .about-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        .btn-example {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+            cursor: pointer;
+        }
+          .btn-info-style {
+            background: linear-gradient(45deg, #7209b7, #4cc9f0);
+            color: white;
+        }
+        .hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--light-gray);
+}
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 50px auto 0;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 5px solid var(--light);
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+         /* Stats Section */
+        .stats {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        /* Complaints Section */
+        .complaints {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+
+        .complaints-container {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+        }
+
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-options label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .complaints-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .complaint-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .complaint-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .complaint-category {
+            background: var(--light-gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .complaint-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .complaint-description {
+            margin-bottom: 1rem;
+        }
+
+        .complaint-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .complaint-support {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .support-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .support-btn:hover {
+            color: var(--accent);
+        }
+
+        .support-count {
+            font-weight: 600;
+        }
+
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-in-progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+         /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+                .view-all-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .btn-view {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            font-size: 1.1rem;
+        }
+        
+        .btn-view:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.5);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+         /* About Section */
+        .about-section {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .about-text, .about-how {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3, .about-how h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+       
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-text h3 i, .about-how h3 i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .process-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .process-steps li {
+            margin-bottom: 25px;
+            padding-left: 70px;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .process-steps li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .benefits-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .benefits-section h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .benefit-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+                /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+            color: white;
+            padding: 4rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-column p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <h1>Civic-Fix</h1>
+                </div>
+                <nav class="navbar-nav ms-auto">
+                    <ul>
+                        <li><a href="#Home">Home</a></li>
+                        <li><a href="#Services">Services</a></li>
+                        <li><a href="#Complaints">Complaints</a></li>
+                        <li><a href="#About">About</a></li>
+                        <li><a href="#Contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons ms-4">
+                   <a href="login.html" class="btn btn-outline me-2">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+   <section class="hero-section" id="Home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Raise Complaints, Build a Better Neighborhood</h1>
+                <p class="hero-subtitle small fst-italic">Every complaint is a step towards change. Share issues, support your neighbors, and let’s create a safer, cleaner, and stronger neighborhood for everyone.</p>
+               <button class="btn btn-primary btn-lg px-4 py-2 btn-example btn-info-style" data-bs-toggle="modal" data-bs-target="#reportModal">
+                <i class="fas fa-bullhorn me-2"></i><a href="complaint.html" style="text-decoration: none;color: inherit; cursor: pointer;">Raise a Complaint</a>
+            </button>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="container" id="Services">
+        <div class="section-title mb-4">
+            <h2>Why Choose Civic-Fix</h2>
+            <p>Our innovative platform combines technology with community engagement to solve local problems efficiently</p>
+        </div>
+        <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Report Issues</h3>
+                    <p>Easily report problems in your locality with details, photos, and location.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Councilor Connection</h3>
+                    <p>Directly connect with your ward councilors to escalate important issues.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Track Status</h3>
+                    <p>Monitor the progress of your complaints and get notified when resolved.</p>
+                </div>
+            </div>
+              <div class="view-all-btn">
+                <a href="service.html" class="btn-view"><i class="fas fa-list me-2"></i> View All Services</a>
+            </div>
+    </section>
+     <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Getting your local issues resolved has never been easier with our simple 4-step process</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Report</h3>
+                    <p>Describe the issue, add photos, and pin the location on our interactive map.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Verify</h3>
+                    <p>Our team verifies the complaint and assigns it to the relevant authority.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Track</h3>
+                    <p>Monitor the status of your complaint in real-time through our dashboard.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Resolve</h3>
+                    <p>The issue gets resolved and you receive a confirmation notification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+     <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h3>12,548</h3>
+                    <p>Issues Reported</p>
+                </div>
+                <div class="stat-item">
+                    <h3>9,732</h3>
+                    <p>Issues Resolved</p>
+                </div>
+                <div class="stat-item">
+                    <h3>78%</h3>
+                    <p>Resolution Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24h</h3>
+                    <p>Avg. Response Time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Complaints Section -->
+    <section class="complaints" id="Complaints">
+        <div class="container">
+            <h2 class="section-title">Recent Complaints</h2>
+            <div class="complaints-container">
+                <div class="filters">
+                    <div class="filter-group">
+                        <h3>Categories</h3>
+                        <div class="filter-options">
+                            <label><input type="checkbox" checked> All Issues</label>
+                            <label><input type="checkbox"> Road Problems</label>
+                            <label><input type="checkbox"> Water Supply</label>
+                            <label><input type="checkbox"> Waste Management</label>
+                            <label><input type="checkbox"> Electricity</label>
+                            <label><input type="checkbox"> Public Safety</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Status</h3>
+                        <div class="filter-options">
+                            <label><input type="checkbox" checked> All Status</label>
+                            <label><input type="checkbox"> Pending</label>
+                            <label><input type="checkbox"> In Progress</label>
+                            <label><input type="checkbox"> Resolved</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Sort By</h3>
+                        <div class="filter-options">
+                            <label><input type="radio" name="sort" checked> Most Recent</label>
+                            <label><input type="radio" name="sort"> Most Supported</label>
+                            <label><input type="radio" name="sort"> Nearest</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="complaints-list">
+                    <!-- Complaint 1 -->
+                    <div class="complaint-card">
+                        <div class="complaint-header">
+                            <h3 class="complaint-title">Potholes on Main Street</h3>
+                            <span class="complaint-category">Road Problem</span>
+                        </div>
+                        <div class="complaint-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Anna Nagar</span>
+                            <span><i class="far fa-user"></i> Ramesh K.</span>
+                            <span><i class="far fa-clock"></i> 2 days ago</span>
+                        </div>
+                        <p class="complaint-description">Large potholes near the intersection of Main Street and 5th Avenue causing traffic issues and vehicle damage.</p>
+                        <div class="complaint-footer">
+                            <div class="complaint-support">
+                                <button class="support-btn"><i class="far fa-thumbs-up"></i></button>
+                                <span class="support-count">42 supports</span>
+                            </div>
+                            <span class="status status-in-progress">In Progress</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Complaint 2 -->
+                    <div class="complaint-card">
+                        <div class="complaint-header">
+                            <h3 class="complaint-title">Garbage Not Collected</h3>
+                            <span class="complaint-category">Waste Management</span>
+                        </div>
+                        <div class="complaint-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> T Nagar</span>
+                            <span><i class="far fa-user"></i> Priya S.</span>
+                            <span><i class="far fa-clock"></i> 1 day ago</span>
+                        </div>
+                        <p class="complaint-description">Garbage has not been collected for 3 days in our area, causing overflow and bad smell.</p>
+                        <div class="complaint-footer">
+                            <div class="complaint-support">
+                                <button class="support-btn"><i class="far fa-thumbs-up"></i></button>
+                                <span class="support-count">28 supports</span>
+                            </div>
+                            <span class="status status-pending">Pending</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Complaint 3 -->
+                    <div class="complaint-card">
+                        <div class="complaint-header">
+                            <h3 class="complaint-title">Water Logging During Rain</h3>
+                            <span class="complaint-category">Water Supply</span>
+                        </div>
+                        <div class="complaint-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Adyar</span>
+                            <span><i class="far fa-user"></i> Vikram M.</span>
+                            <span><i class="far fa-clock"></i> 3 days ago</span>
+                        </div>
+                        <p class="complaint-description">The entire street gets flooded even with mild rainfall due to poor drainage system.</p>
+                        <div class="complaint-footer">
+                            <div class="complaint-support">
+                                <button class="support-btn"><i class="far fa-thumbs-up"></i></button>
+                                <span class="support-count">65 supports</span>
+                            </div>
+                            <span class="status status-in-progress">In Progress</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Complaint 4 -->
+                    <div class="complaint-card">
+                        <div class="complaint-header">
+                            <h3 class="complaint-title">Street Light Not Working</h3>
+                            <span class="complaint-category">Electricity</span>
+                        </div>
+                        <div class="complaint-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> KK Nagar</span>
+                            <span><i class="far fa-user"></i> Arjun P.</span>
+                            <span><i class="far fa-clock"></i> 5 days ago</span>
+                        </div>
+                        <p class="complaint-description">Several street lights are not working on 3rd Street, making it unsafe at night.</p>
+                        <div class="complaint-footer">
+                            <div class="complaint-support">
+                                <button class="support-btn"><i class="far fa-thumbs-up"></i></button>
+                                <span class="support-count">19 supports</span>
+                            </div>
+                            <span class="status status-resolved">Resolved</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- About Section -->
+     
+    <section id="About">
+        <div class="container">
+            <div class="about-section">
+               <div class="section-title">
+    <h2>About CivicFix</h2>
+    <p>Your platform to report local issues and get them fixed</p>
+</div>
+                <div class="about-content">
+                    <div class="about-text">
+                <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                <p><strong>CivicFix</strong> is an innovative platform designed to bridge the gap between community members and local authorities. We aim to make the process of reporting and resolving local issues more efficient, transparent, and collaborative.</p>
+                <p>Our system connects residents directly with their ward councilors, ensuring that complaints are addressed promptly and effectively. Together, we're building stronger communities where every voice matters.</p>
+                    </div>
+
+                   <div class="about-how">
+                        <h3><i class="fas fa-cogs"></i> How It Works</h3>
+                        <ol class="process-steps">
+                            <li>Select your ward number to connect with your local councilor</li>
+                            <li>Report issues with details, photos, and location</li>
+                            <li>Track the status of your complaints in real-time</li>
+                            <li>Receive updates from your councilor on resolution progress</li>
+                            <li>Support other community issues to prioritize resolution</li>
+                        </ol>
+                    </div>
+                </div>
+                </div>
+                </div>
+                </section>
+                    <!-- Footer -->
+    <footer id="Contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h2>About CivicFix</h2>
+    <p>Your platform to report local issues and get them fixed</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#Home">Home</a></li>
+                        <li><a href="#Services">Services</a></li>
+                        <li><a href="#Complaints">Complaints</a></li>
+                        <li><a href="#About">About</a></li>
+                        <li><a href="#Contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Community Street, City</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> support@Civic-Fix.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 . All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for better communities</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
